@@ -17,10 +17,13 @@
    number never reads without its preliminary label. .bench-fine is the §5
    fine print (breaks to its own line).
 
-   ── PIPELINE DOM ASSUMPTION (plan §2–§3) ──
-   #flode .pipeline holds six li.stage (each: h3 + a sublabel <p>).
-   js/viz.js creates a .svg-layer inline SVG inside .pipeline (or reuses a
-   pre-existing one) and drives .is-active on stages / .is-drawn on paths.
+   ── PIPELINE DOM ASSUMPTION (plan §2–§3, cycle-2 fix) ──
+   #flode .pipeline = relative container; ol.stage-list = the layout grid
+   (mobile: 1 column, desktop: 6 equal columns) holding the six li.stage
+   nodes (each: h3 + a sublabel <p>). js/viz.js creates the ONE .svg-layer
+   inline SVG inside .pipeline (it also removes any stray non-.svg-layer
+   svg the markup may still carry — never two connector layers) and drives
+   .is-active on stages / .is-drawn on paths.
    When the SVG layer is live, .pipeline gets .viz-on and the pure-CSS
    fallback connectors below step aside.
    ========================================================================== */
@@ -89,10 +92,14 @@
 
 #flode .pipeline {
   position: relative;
-  list-style: none;
   margin: var(--space-6) 0 0;
   /* extra start padding = gutter for the curved back-edge on mobile */
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-8);
+}
+
+/* The OL is the layout grid — its six li.stage children ARE the grid items
+   (mobile: one vertical column; desktop media query below: 6-column rail). */
+#flode .stage-list {
   display: grid;
   gap: var(--space-4);
   counter-reset: stage;
@@ -208,10 +215,13 @@
   }
 
   #flode .pipeline {
-    grid-template-columns: repeat(6, 1fr);
-    column-gap: var(--space-8);
     /* bottom room for the curved back-edge + its label under the rail */
     padding: var(--space-2) var(--space-2) var(--space-24) var(--space-2);
+  }
+
+  #flode .stage-list {
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: var(--space-8);
   }
 
   #flode .stage:not(:last-of-type)::after {

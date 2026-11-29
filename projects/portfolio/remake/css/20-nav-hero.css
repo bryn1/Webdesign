@@ -17,20 +17,34 @@ nav {
   z-index: 100;
   display: flex;
   align-items: center;
-  gap: var(--space-1);
   block-size: var(--nav-height);
   /* desktop: links align to the 1080px container edges; mobile: full-bleed padding */
   padding-inline: max(var(--space-4), calc((100% - 1080px) / 2));
   background: var(--bg-primary);
   border-block-end: 1px solid var(--border-subtle);
-  overflow-x: auto;              /* 375px: the bar itself scrolls horizontally, no hamburger */
-  overflow-y: hidden;
-  overscroll-behavior-x: contain; /* the scroll never chains to the page (no page overflow) */
+  overflow: hidden;              /* the bar itself never scrolls — the inner list does */
+}
+
+/* Fix c2-1: the UL inside the bar IS the link row. It was display:block, so all
+   8 anchors stacked inside the fixed 56px bar and were clipped. Now a horizontal
+   flex row; `min-width: 0` lets the flexed nav shrink the list to the bar width
+   and the list scrolls internally (≤375px and any width where the row overflows),
+   so the page itself never gains horizontal overflow. No hamburger by design. */
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);           /* token gap between anchors */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+  overflow-x: auto;              /* internal horizontal scroll, bar height unchanged */
+  overscroll-behavior-x: contain; /* the scroll never chains to the page */
   scrollbar-width: thin;
 }
 
 nav a {
-  flex: 0 0 auto; /* anchors never shrink — overflow becomes horizontal scroll */
+  flex: 0 0 auto; /* anchors never shrink — overflow becomes horizontal list scroll */
   white-space: nowrap;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);

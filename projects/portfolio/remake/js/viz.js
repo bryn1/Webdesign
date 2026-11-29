@@ -54,8 +54,15 @@
 
     pipeline.classList.add(VIZ_ON);
 
-    /* Reuse a pre-existing .svg-layer from markup, else create one. Paths
-       are always (re)built here so the file is idempotent. */
+    /* ONE connector layer only: viz.js is the sole drawer. Drop any stray
+       svg inside .pipeline that is not our .svg-layer (e.g. a legacy static
+       .pipeline-rail from markup) so two layers can never overlay the
+       cards. Reuse a pre-existing .svg-layer, else create one; paths are
+       always (re)built here so the file is idempotent. */
+    var strays = pipeline.querySelectorAll('svg:not(.svg-layer)');
+    Array.prototype.forEach.call(strays, function (s) {
+      s.parentNode.removeChild(s);
+    });
     var found = pipeline.querySelector('.svg-layer');
     var layer = (found && found.tagName.toLowerCase() === 'svg')
       ? found
