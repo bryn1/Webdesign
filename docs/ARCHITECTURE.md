@@ -36,7 +36,7 @@ wave (owner rulings 2026-10-05) made the shared motion mechanism large enough to
 
 Multi-project static tree — `projects/<project>/{prototypes,concepts}/` of self-contained builds
 (salong: 20 gallery themes + the live-PoC snapshot 00 + 6 lab builds 21–26 + shared `_assets/`;
-portfolio: 20 single-file themes + the workflow-explode concept; np: 4 prototypes for bryn1/np (§2 row);
+portfolio: 20 single-file themes + the workflow-explode concept + the production remake `remake/`; np: 4 prototypes for bryn1/np (§2 row);
 wedding: the REAL homepage, LOCAL_ONLY; skola: 4 Operate-mode prototypes for the bryn1/skola learning
 platform) — where what is served read-only by
 `python3 -m http.server` on :8090 is the GENERATED browse site `_site/` (`tools/build-index.py`), not
@@ -92,6 +92,7 @@ INVISIBLE to `git status` — the visibility that found the trap in the first pl
 | `.audits/202610041341-f6053f16/out/` | This run's ledger (`DONE.md`), gate (`test_prototypes.py`), verdict files, research. |
 | `.audits/202610051009-workflow-explode/` | A SEPARATE, unrelated run (MC 10140, a new-concept design phase). In-flight, untracked. Not part of the product. |
 | `projects/portfolio/concepts/workflow-explode/` | That run's build target (served on :8092 by its own keepalive). Full build since 2026-10-05: `index.html` + `css/` + `js/` (vendored ScrollTrigger) + `assets/` + RESULT.md, all tracked; `:8092/workflow-explode/` answers 200 (probed this pass). Not the product. |
+| `projects/portfolio/remake/` | Source of the production remake of sibbamala.com (MC 10286.32): `index.html` + `css/` + `js/`, static vanilla, no build step. Content canon `../spec.md`; konstant/talkshow copy derived from their fetched READMEs; bench honesty contract in `.audits/202611292047-86804f9f/out/ARCHITECT-PLAN.md` §4–5. NOT scanned by `build-index.py` (it reads `prototypes/`/`concepts/` only); preview = plain `python3 -m http.server` from `projects/portfolio/`. |
 | `docs/ARCHITECTURE.md` | This file (layout-v2 path). |
 | `DESIGN.md`, `PRODUCT.md` (repo root) | SUPERSEDED POINTER FILES only (first line `SUPERSEDED 2026-11-08 (MC 10088.27): DO NOT USE`) — owner ruling 2026-11-08: every website carries its own brief inside its own folder; the portfolio gateway surface's impeccable canon (the former root files, mode 0600 PRODUCT) moved to `projects/portfolio/`. Never put a brief at the repo root; the quality gate's `brief-scope` row fails a run whose brief lies outside its project folder. |
 | `.tmp/`, `.playwright-mcp/`, `.pytest_cache/` | Git-ignored scratch (probe payloads, browser logs). |

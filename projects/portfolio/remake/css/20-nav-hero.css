@@ -1,0 +1,175 @@
+/* Nav + hero (#top) + mission (#metod) — FE-B of the remake (ARCHITECT-PLAN §2 nav
+   contract, §6 file list). Colors reference css/00-tokens.css (design-baseline token
+   names) only — this file carries zero color literals. Transitions are interactive
+   only, 150 ms, and registered inside a prefers-reduced-motion: no-preference guard;
+   section-reveal motion belongs to css/50-motion.css (FE-C) and appears nowhere here. */
+
+:root {
+  --nav-height: 3.5rem; /* fixed bar height — the scroll-margin-top contract value (§2) */
+}
+
+/* ---------- fixed nav bar: 8 anchors, scroll-spy target (js/nav.js) ---------- */
+
+nav {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  block-size: var(--nav-height);
+  /* desktop: links align to the 1080px container edges; mobile: full-bleed padding */
+  padding-inline: max(var(--space-4), calc((100% - 1080px) / 2));
+  background: var(--bg-primary);
+  border-block-end: 1px solid var(--border-subtle);
+  overflow-x: auto;              /* 375px: the bar itself scrolls horizontally, no hamburger */
+  overflow-y: hidden;
+  overscroll-behavior-x: contain; /* the scroll never chains to the page (no page overflow) */
+  scrollbar-width: thin;
+}
+
+nav a {
+  flex: 0 0 auto; /* anchors never shrink — overflow becomes horizontal scroll */
+  white-space: nowrap;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+nav a:active {
+  background: var(--surface-active);
+}
+
+/* scroll-spy state set by js/nav.js; absent without JS — links still work */
+nav a[aria-current="true"] {
+  color: var(--accent);
+  background: var(--accent-surface);
+}
+
+nav a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Anchor-target contract (§2): every section clears the fixed bar when linked to. */
+#top,
+#metod,
+#konstant,
+#flode,
+#specialisering,
+#projekt,
+#presentation,
+#kontakt {
+  scroll-margin-top: var(--nav-height);
+}
+
+/* ---------- hero #top ---------- */
+
+#top {
+  padding-block: calc(var(--nav-height) + var(--space-12)) var(--space-12);
+}
+
+@media (min-width: 768px) {
+  #top {
+    padding-block-start: calc(var(--nav-height) + var(--space-20));
+    padding-block-end: var(--space-16);
+  }
+}
+
+/* Opening quote (canon §4.1) — accent-rule treatment, also used by #metod quotes. */
+#top blockquote,
+#metod blockquote {
+  margin: 0 0 var(--space-6);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--accent);
+  color: var(--text-secondary);
+  font-size: var(--text-md);
+  line-height: var(--lh-normal);
+}
+
+#top h1 {
+  margin-block-end: var(--space-2);
+  font-size: var(--text-xl); /* 375px-safe; desktop steps up below */
+  line-height: var(--lh-tight);
+}
+
+@media (min-width: 768px) {
+  #top h1 {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* Subtitle sits directly under the name in the hero markup. */
+#top h1 + p {
+  font-size: var(--text-md);
+  line-height: var(--lh-normal);
+  color: var(--text-secondary);
+}
+
+/* The three verified keynumbers (canon §4.1) as a card row: stacked at 375px. */
+#top ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--stack-gap);
+  margin-block-start: var(--space-8);
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  #top ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+#top ul li {
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow-wrap: break-word;
+}
+
+#top ul li :is(strong, b) {
+  display: block;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  line-height: var(--lh-tight);
+  color: var(--accent);
+}
+
+/* ---------- mission #metod ---------- */
+
+#metod {
+  padding-block: var(--space-10) var(--space-12);
+}
+
+@media (min-width: 768px) {
+  #metod {
+    padding-block: var(--space-16);
+  }
+}
+
+/* Honest-limits note (canon §4.2) — secondary tone at the readable floor size. */
+#metod small {
+  display: block;
+  margin-block-start: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--text-sm); /* mobile text floor >= 15px */
+}
+
+/* ---------- interactive transitions (150 ms only, reduce-guarded) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a {
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+}

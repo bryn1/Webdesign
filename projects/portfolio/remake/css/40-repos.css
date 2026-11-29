@@ -1,0 +1,228 @@
+/* Repo cards (#projekt), presentation strip (#presentation), contact (#kontakt),
+   footer — FE-B of the remake (ARCHITECT-PLAN §6 file list). The #flode pipeline
+   internals are FE-C's (css/30-konstant.css); nothing here reaches into them.
+   Colors reference css/00-tokens.css (design-baseline token names) only — zero
+   color literals in this file. Transitions are interactive only, 150 ms, inside a
+   prefers-reduced-motion: no-preference guard; reveal motion is FE-C's alone. */
+
+/* Shared vertical rhythm for the lower surface (375px-first; baseline spacing scale). */
+#projekt,
+#presentation,
+#kontakt {
+  padding-block: var(--space-10);
+}
+
+@media (min-width: 768px) {
+  #projekt,
+  #presentation,
+  #kontakt {
+    padding-block: var(--space-16);
+  }
+}
+
+/* ---------- card grid wrapper (contract: cards are article.card) ---------- */
+
+/* Wrapper-agnostic: wherever a div directly holds the cards, lay them out as a
+   grid — one column at 375px, 2 from 768px, 3 from 1024px (baseline 375px rules). */
+#projekt div:has(> article.card),
+#presentation div:has(> article.card) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--stack-gap);
+}
+
+@media (min-width: 768px) {
+  #projekt div:has(> article.card),
+  #presentation div:has(> article.card) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  #projekt div:has(> article.card) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- card ---------- */
+
+article.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: break-word; /* long repo names never push the page wide */
+}
+
+article.card:hover {
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-md);
+}
+
+article.card :is(h2, h3) {
+  font-size: var(--text-md);
+  line-height: var(--lh-normal);
+}
+
+article.card p {
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+article.card a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+article.card a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+article.card a:active {
+  color: var(--accent-active);
+}
+
+article.card a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- #presentation live-link strip ---------- */
+
+#presentation a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent-surface);
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  font-weight: var(--font-medium);
+  text-decoration: none;
+  overflow-wrap: break-word; /* the live URL can wrap, never overflow */
+}
+
+#presentation a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+#presentation a:active {
+  color: var(--accent-active);
+}
+
+#presentation a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- #kontakt ---------- */
+
+/* Canon keeps two invitation quotes; same accent-rule treatment as the hero quote. */
+#kontakt blockquote {
+  margin: 0 0 var(--space-4);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--accent);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+/* Channels (e-post + GitHub only, per canon) as a wrapping row of link chips. */
+#kontakt ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+  list-style: none;
+}
+
+#kontakt ul a {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--accent);
+  font-weight: var(--font-medium);
+  text-decoration: none;
+  overflow-wrap: anywhere; /* long addresses wrap inside the chip, not the page */
+}
+
+#kontakt ul a:hover {
+  color: var(--accent-hover);
+  background: var(--surface-hover);
+  border-color: var(--border-default);
+  text-decoration: underline;
+}
+
+#kontakt ul a:active {
+  background: var(--surface-active);
+}
+
+#kontakt ul a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Bare contact links outside a list keep the baseline link treatment. */
+#kontakt a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+#kontakt a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+#kontakt a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- footer ---------- */
+
+/* body>footer scopes to the page footer only — card-internal footers stay untouched. */
+body > footer {
+  padding-block: var(--space-8);
+  border-block-start: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: var(--text-sm); /* mobile text floor >= 15px */
+}
+
+body > footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+body > footer a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+body > footer a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- interactive transitions (150 ms only, reduce-guarded) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  article.card,
+  article.card a,
+  #presentation a,
+  #kontakt a,
+  body > footer a {
+    transition: color 150ms ease, background-color 150ms ease,
+      border-color 150ms ease, box-shadow 150ms ease;
+  }
+}

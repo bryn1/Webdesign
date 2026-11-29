@@ -1,0 +1,274 @@
+/* ============================================================================
+   30-konstant.css — FE-C · the konstant story surface (MC 10286.32.2)
+   Concerns: #konstant headline card + bench block · #flode pipeline rail +
+   stage states + SVG connector styles · #specialisering layout.
+   NO transitions/animations here — the ONE motion file is 50-motion.css.
+   Zero hex colors: var(--…) design-baseline tokens only (QA greps).
+
+   ── BENCH BLOCK CLASS CONTRACT (FE-A markup, plan §5) ──
+   FE-A writes inside the #konstant card:
+     <aside class="bench-card">
+       <span class="bench-number">92,6 %</span>
+       <span class="bench-flag-preliminary">PRELIMINÄRT</span>
+       <p class="bench-fine">Preliminärt — kampanjen pågår; …</p>
+     </aside>
+   Design rule (plan §5): .bench-flag-preliminary sits at EQUAL visual weight
+   with .bench-number — same size, same weight, --warning color — so the
+   number never reads without its preliminary label. .bench-fine is the §5
+   fine print (breaks to its own line).
+
+   ── PIPELINE DOM ASSUMPTION (plan §2–§3) ──
+   #flode .pipeline holds six li.stage (each: h3 + a sublabel <p>).
+   js/viz.js creates a .svg-layer inline SVG inside .pipeline (or reuses a
+   pre-existing one) and drives .is-active on stages / .is-drawn on paths.
+   When the SVG layer is live, .pipeline gets .viz-on and the pure-CSS
+   fallback connectors below step aside.
+   ========================================================================== */
+
+/* ── #konstant headline card ─────────────────────────────────────────────── */
+
+#konstant .card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+  max-width: 46rem;
+}
+
+#konstant .card > * + * {
+  margin-top: var(--stack-gap);
+}
+
+#konstant .card h2 {
+  font: var(--font-semibold) var(--text-lg)/var(--lh-normal) var(--font-sans);
+  color: var(--text-primary);
+  max-width: 34ch;
+}
+
+/* ── Bench block (see class contract in the header) ──────────────────────── */
+
+#konstant .bench-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+/* Equal visual weight: one shared size + weight for number and label. */
+#konstant .bench-number,
+#konstant .bench-flag-preliminary {
+  font-family: var(--font-sans);
+  font-weight: var(--font-bold);
+  font-size: var(--text-lg);
+  line-height: var(--lh-tight);
+}
+
+#konstant .bench-number {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+#konstant .bench-flag-preliminary {
+  color: var(--warning);
+}
+
+#konstant .bench-fine {
+  flex-basis: 100%;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--lh-relaxed);
+}
+
+/* ── #flode pipeline — mobile-first vertical stack (375 px) ───────────────── */
+
+#flode .pipeline {
+  position: relative;
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  /* extra start padding = gutter for the curved back-edge on mobile */
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-8);
+  display: grid;
+  gap: var(--space-4);
+  counter-reset: stage;
+}
+
+#flode .stage {
+  position: relative;
+  counter-increment: stage;
+  background: var(--surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+#flode .stage::before {
+  content: counter(stage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font: var(--font-medium) var(--text-xs)/1 var(--font-mono);
+}
+
+#flode .stage h3 {
+  font: var(--font-semibold) var(--text-sm)/var(--lh-normal) var(--font-sans);
+  color: var(--text-primary);
+}
+
+#flode .stage p {
+  margin-top: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--lh-relaxed);
+}
+
+/* .is-active adds visual weight only — NEVER visibility (reduce/JS-off
+   shows all stages; the active state is a highlight, not a reveal). */
+#flode .stage.is-active {
+  border-color: var(--accent);
+  background: var(--accent-surface);
+}
+
+#flode .stage.is-active::before {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* Pure-CSS fallback connectors (JS-off / reduce): plain ticks in the gaps.
+   js/viz.js draws real paths and sets .viz-on, then these step aside. */
+#flode .stage:not(:last-of-type)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: var(--space-4);
+  margin-left: -1px;
+  background: var(--border-strong);
+}
+
+#flode .pipeline.viz-on .stage:not(:last-of-type)::after {
+  display: none;
+}
+
+/* ── SVG connector layer (drawn by js/viz.js; decorative ⇒ aria-hidden) ──── */
+
+#flode .svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#flode .svg-layer path {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+#flode .svg-layer .connector.is-drawn {
+  stroke: var(--accent);
+}
+
+/* The bounded-retry back-edge (stage 5 → 2) reads as a caution loop. */
+#flode .svg-layer .back-edge {
+  stroke: var(--warning);
+}
+
+#flode .svg-layer .back-edge.is-drawn {
+  stroke: var(--warning-hover);
+}
+
+#flode .svg-layer text {
+  fill: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+}
+
+/* ── Desktop: horizontal 6-stage rail (same nodes, media query only) ─────── */
+
+@media (min-width: 48rem) {
+  #konstant .bench-number,
+  #konstant .bench-flag-preliminary {
+    font-size: var(--text-xl);
+  }
+
+  #flode .pipeline {
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: var(--space-8);
+    /* bottom room for the curved back-edge + its label under the rail */
+    padding: var(--space-2) var(--space-2) var(--space-24) var(--space-2);
+  }
+
+  #flode .stage:not(:last-of-type)::after {
+    left: 100%;
+    top: 50%;
+    width: var(--space-8);
+    height: 2px;
+    margin-left: 0;
+    margin-top: -1px;
+  }
+}
+
+/* ── #specialisering ──────────────────────────────────────────────────────── */
+
+#specialisering h2 {
+  font: var(--font-semibold) var(--text-lg)/var(--lh-normal) var(--font-sans);
+  color: var(--text-primary);
+  max-width: 32ch;
+}
+
+#specialisering ol,
+#specialisering ul {
+  list-style: none;
+  display: grid;
+  gap: var(--stack-gap);
+  counter-reset: spec;
+  margin-top: var(--space-6);
+  padding: 0;
+}
+
+#specialisering ol > li,
+#specialisering ul > li {
+  counter-increment: spec;
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-8);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--lh-relaxed);
+}
+
+#specialisering ol > li::before,
+#specialisering ul > li::before {
+  content: counter(spec);
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  font: var(--font-medium) var(--text-xs)/1 var(--font-mono);
+  color: var(--accent);
+}
+
+@media (min-width: 48rem) {
+  #specialisering ol,
+  #specialisering ul {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-6);
+  }
+}

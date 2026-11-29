@@ -1,0 +1,115 @@
+/*
+ * 10-base.css — reset, typography, container, vertical rhythm (FE-A).
+ * One concern: the base layer. Zero hex here — every color value comes from
+ * css/00-tokens.css (the site's only hex source, plan §3).
+ * Shared hooks: --nav-height is the fixed-bar height — FE-B (20-nav-hero.css)
+ * sizes the nav with it; .section uses it as scroll-margin-top so every
+ * anchor target clears the bar (plan §2).
+ */
+
+:root {
+  --nav-height: 3.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: var(--font-normal) var(--text-sm)/var(--lh-relaxed) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hero name at --text-2xl, section h2 at --text-lg (plan §3). */
+h1 { font: var(--font-semibold) var(--text-2xl)/var(--lh-tight) var(--font-sans); }
+h2 { font: var(--font-semibold) var(--text-lg)/var(--lh-normal) var(--font-sans); }
+h3 { font: var(--font-semibold) var(--text-md)/var(--lh-normal) var(--font-sans); }
+
+p,
+li { max-width: 68ch; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+a:focus-visible,
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Classed lists are layout lists — bullets are opt-in via element lists. */
+ul[class],
+ol[class] { list-style: none; }
+
+/* Skip link: first focusable element on the page, off-screen until focused. */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: calc(var(--space-12) * -1);
+  z-index: 100;
+  background: var(--surface);
+  color: var(--text-primary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.skip-link:focus-visible { top: var(--space-2); }
+
+/* Container: max 1080px — deviation from the baseline's 1200px pinned in plan §3. */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+@media (min-width: 768px) {
+  .container { padding-inline: var(--space-8); }
+}
+
+/* Section rhythm: --space-16 → --space-24 on desktop, --space-10 small screens. */
+.section {
+  padding-block: var(--space-12);
+  scroll-margin-top: var(--nav-height);
+}
+@media (min-width: 768px) {
+  .section { padding-block: var(--space-16); }
+}
+@media (min-width: 1024px) {
+  .section { padding-block: var(--space-24); }
+}
+@media (max-width: 430px) {
+  .section { padding-block: var(--space-10); }
+}
+
+/* Vertical rhythm: 16px between stacked items (baseline §6.4). */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+blockquote {
+  border-inline-start: 2px solid var(--border-default);
+  padding-inline-start: var(--space-4);
+}
+
+small { font-size: var(--text-xs); color: var(--text-secondary); }
