@@ -16,8 +16,8 @@ visualization markup, repo cards, presentation strip, contact.
 - `.audits/202611292047-86804f9f/out/ARCHITECT-PLAN.md` — the binding contract:
   §2 DOM/ids, §3 tokens + motion, §4 exact copy, §5 **bench honesty contract**.
 - `.audits/202611292047-86804f9f/out/bench-numbers.json` — the ONLY bench source.
-  Shown: 92,6 % (75/81, PRELIMINÄRT), vanilla 56 %, DeepSWE 113 ongoing, model
-  qwen3.8-flash-next, official swebench F2P/P2P grading. The retired pre-v0.2.0
+  Shown: 92,9 % (78/84, PRELIMINÄRT), vanilla 56 %, paired overlap 34, DeepSWE 113
+  ongoing, model qwen3.8-flash-next, official swebench F2P/P2P grading. The retired pre-v0.2.0
   headline figure (quoted from the first campaign, not reproduced here — the
   point is the ban, not the number) and any first-campaign-vs-v0.2.0 A/B
   framing are FORBIDDEN (not context-equivalent). Grep-to-zero: the retired
