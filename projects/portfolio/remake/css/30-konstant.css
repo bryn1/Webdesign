@@ -5,19 +5,19 @@
    NO transitions/animations here — the ONE motion file is 50-motion.css.
    Zero hex colors: var(--…) design-baseline tokens only (QA greps).
 
-   ── BENCH BLOCK CLASS CONTRACT (FE-A markup, plan §5) ──
-   FE-A writes below the #konstant headline card (cycle-3: selectors match
-   the live markup — the contract IS the markup, index.html §3):
+   ── BENCH BLOCK CLASS CONTRACT (FE-A markup, plan §5; English rendering per
+   the owner directive 2026-11-30 — cycle-3: selectors match the live markup,
+   the contract IS the markup, index.html §3):
      <div class="bench">
        <p class="bench-figure">
-         <span class="bench-number">92,6 %</span>
-         <span class="bench-flag-preliminary">PRELIMINÄRT</span>
-         <span class="bench-caption">konstant v0.2.0 … · 75/81 uppgifter</span>
+         <span class="bench-number">92,9 %</span>
+         <span class="bench-flag-preliminary">PRELIMINARY</span>
+         <span class="bench-caption">konstant v0.2.0 … · 78/84 tasks</span>
        </p>
-       <p class="bench-note">Preliminärt — kampanjen pågår; …</p>
-       <p class="bench-compare">Vanilljin: 56 % …</p>
-       <p class="bench-deepswe">DeepSWE-kampanj …</p>
-       <p class="bench-fine"><small>Modell: … Grading: …</small></p>
+       <p class="bench-note">Preliminary — the campaign is ongoing; …</p>
+       <p class="bench-compare">Vanilla baseline: 56 % …</p>
+       <p class="bench-deepswe">DeepSWE-class campaign …</p>
+       <p class="bench-fine"><small>Model: … Grading: …</small></p>
      </div>
    .bench is the card surface (bg/border/radius/padding tokens). Design rule
    (plan §5): .bench-flag-preliminary sits at EQUAL visual weight with

@@ -54,6 +54,13 @@
   var ZONE_BOTTOM = 0.35;
 
   function sync() {
+    /* Nav condense state (css/20-nav-hero.css paints it; under
+       prefers-reduced-motion the CSS ignores the class entirely): toggle
+       from the SAME scroll handler the spy already runs — no new listener. */
+    document.documentElement.classList.toggle(
+      'nav-condensed',
+      window.scrollY > 16
+    );
     /* Bottom-of-page guard: a short final section (#kontakt) can stop with
        its top still below the zone while the document bottom is in view;
        then the last link is current. */

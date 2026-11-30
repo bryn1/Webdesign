@@ -14,18 +14,27 @@
    Fail-safe by construction: if reveal.js ever dies before removing the
    class, content is still visible.
 
-   Motion spec (ARCHITECT-PLAN §3): reveal = 12px rise, 400 ms,
-   cubic-bezier(0.2, 0.6, 0.2, 1); the 80 ms stagger is applied as a per-item
-   transition-delay by js/reveal.js. State transitions: 150 ms. SVG path-draw:
-   js/viz.js sets inline stroke-dasharray/-dashoffset under the same guard; the
-   transition on stroke-dashoffset below turns that set into the draw.
+   Motion spec (ARCHITECT-PLAN §3, deepened by the owner directive 2026-11-30):
+   reveal = 12px rise, 400 ms, cubic-bezier(0.2, 0.6, 0.2, 1); the 80 ms
+   section stagger is applied as a per-item transition-delay by js/reveal.js.
+   Inside a revealed section, [data-stagger] children cascade: the same
+   12px/400 ms transition with 60 ms incremental steps (≤ 70 ms steps),
+   capped at 420 ms so the last item starts < 500 ms after the first.
+   State transitions: 150 ms. SVG path-draw: js/viz.js sets inline
+   stroke-dasharray/-dashoffset under the same guard; the transition on
+   stroke-dashoffset below turns that set into the draw, and the back-edge
+   label fades in once its loop path has drawn (hidden state only while
+   viz.js signals .viz-animate). Hero entrance: the h1 words lift+fade in
+   sequence once at load — a pure CSS animation, never scroll-locked. Nav
+   condense (html.nav-condensed, toggled by js/nav.js) is painted in
+   css/20-nav-hero.css.
    Zero hex colors: var(--…) tokens only.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
 
   /* ── Section reveal ([data-reveal]) — hidden state only after reveal.js
-        removed .no-js, so JS-off users never see it ── */
+         removed .no-js, so JS-off users never see it ── */
   html:not(.no-js) [data-reveal] {
     opacity: 0;
     transform: translateY(12px);
@@ -37,6 +46,55 @@
   html:not(.no-js) [data-reveal].is-revealed {
     opacity: 1;
     transform: none;
+  }
+
+  /* ── Staged cascade — [data-stagger] children inside a revealed section
+         rise on the same 12px/400 ms curve with 60 ms incremental steps
+         (≤ 70 ms), capped at 420 ms: the last item starts < 500 ms after
+         the first. The section reveal is the carrier; the cascade is that
+         ONE mechanism's deepening, not a second effect system. Hidden
+         state is again html:not(.no-js)-scoped: JS-off and reduce users
+         only ever see the final state. Transform/opacity only: no shift. ── */
+  html:not(.no-js) [data-reveal] [data-stagger] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 400ms cubic-bezier(0.2, 0.6, 0.2, 1),
+      transform 400ms cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+
+  html:not(.no-js) [data-reveal].is-revealed [data-stagger] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* 60 ms steps by position; :nth-child(n+8) clamps the tail at 420 ms. */
+  html:not(.no-js) [data-reveal] [data-stagger]:nth-child(2) { transition-delay:  60ms; }
+  html:not(.no-js) [data-reveal] [data-stagger]:nth-child(3) { transition-delay: 120ms; }
+  html:not(.no-js) [data-reveal] [data-stagger]:nth-child(4) { transition-delay: 180ms; }
+  html:not(.no-js) [data-reveal] [data-stagger]:nth-child(5) { transition-delay: 240ms; }
+  html:not(.no-js) [data-reveal] [data-stagger]:nth-child(6) { transition-delay: 300ms; }
+  html:not(.no-js) [data-reveal] [data-stagger]:nth-child(7) { transition-delay: 360ms; }
+  html:not(.no-js) [data-reveal] [data-stagger]:nth-child(n+8) { transition-delay: 420ms; }
+
+  /* ── Hero entrance — headline words lift+fade in sequence ONCE at load.
+         A CSS animation (not scroll-locked); it starts when reveal.js drops
+         .no-js — the same tick first-view content is revealed — so no
+         hidden-state flash is introduced. JS-off / reduce: plain words. ── */
+  html:not(.no-js) .hero-word {
+    display: inline-block;        /* transform needs its own box */
+    opacity: 0;
+    transform: translateY(14px);
+    animation: hero-word 550ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+
+  html:not(.no-js) .hero-word:nth-child(2) { animation-delay: 70ms; }
+
+  @keyframes hero-word {
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   /* ── Pipeline stage highlight — weight shifts, never visibility ── */
@@ -52,10 +110,26 @@
       color 150ms ease;
   }
 
-  /* ── SVG connector path-draw (stroke-dashoffset, plan §3) ── */
+  /* ── SVG connector path-draw (stroke-dashoffset, plan §3) ──
+         viz.js sets stroke-dasharray/-dashoffset inline and flips .is-drawn
+         stage by stage as the rail scrolls in: the connectors draw
+         themselves. Reduce / no-IO: viz.js leaves every path fully drawn,
+         instantly at section reveal. */
   #flode .svg-layer path {
     transition:
       stroke-dashoffset 500ms cubic-bezier(0.2, 0.6, 0.2, 1),
       stroke 150ms ease;
+  }
+
+  /* Back-edge label: fades in once its loop path has drawn — and only
+     while viz.js runs in animate mode (.viz-animate is set alongside the
+     dash setup, so reduce/no-IO users never see the hidden state). */
+  html:not(.no-js) #flode .pipeline.viz-animate .back-edge-label {
+    opacity: 0;
+    transition: opacity 300ms ease 200ms;
+  }
+
+  html:not(.no-js) #flode .pipeline.viz-animate .back-edge.is-drawn + .back-edge-label {
+    opacity: 1;
   }
 }

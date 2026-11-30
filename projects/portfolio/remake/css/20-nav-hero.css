@@ -3,6 +3,7 @@
    names) only — this file carries zero color literals. Transitions are interactive
    only, 150 ms, and registered inside a prefers-reduced-motion: no-preference guard;
    section-reveal motion belongs to css/50-motion.css (FE-C) and appears nowhere here.
+   The one scroll-painted state is the nav condense (html.nav-condensed, see bottom).
    --nav-height is declared ONCE in css/10-base.css (P4 fix: duplicate removed). */
 
 /* ---------- fixed nav bar: 8 anchors, scroll-spy target (js/nav.js) ---------- */
@@ -177,10 +178,32 @@ nav a:focus-visible {
   font-size: var(--text-sm); /* mobile text floor >= 15px */
 }
 
-/* ---------- interactive transitions (150 ms only, reduce-guarded) ---------- */
+/* ---------- interactive transitions + scroll-condense state ---------- */
 
+/* Nav condense (owner directive 2026-11-30): js/nav.js' existing scroll
+   handler toggles html.nav-condensed once the page scrolls past a small
+   edge. Pure CSS state — the fixed bar shrinks 0.5rem and its backdrop
+   strengthens (firmer border + real elevation). Because the bar is fixed
+   it never shifts content (CLS 0); anchor targets keep clearing the full
+   --nav-height via scroll-margin-top. The whole block lives inside the
+   reduce guard: under prefers-reduced-motion the class may toggle but
+   paints nothing — the bar keeps its exact initial state. */
 @media (prefers-reduced-motion: no-preference) {
   nav a {
     transition: color 150ms ease, background-color 150ms ease;
+  }
+
+  nav {
+    transition:
+      block-size 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
+  }
+
+  html.nav-condensed nav {
+    block-size: calc(var(--nav-height) - 0.5rem);
+    border-block-end-color: var(--border-default);
+    box-shadow: var(--shadow-md);
   }
 }

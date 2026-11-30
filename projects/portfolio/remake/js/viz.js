@@ -19,12 +19,12 @@
   /* Keep in sync with the rail breakpoint in css/30-konstant.css. */
   var DESKTOP_QUERY = '(min-width: 48rem)';
   var REDUCE_QUERY = '(prefers-reduced-motion: no-preference)';
-  /* Plan §3: the back-edge label reads exactly this — bounded, invent no number. */
-  var BACK_EDGE_LABEL = 'begränsat antal omtag';
+  /* The owner directive 2026-11-30 pins this label exactly — bounded, invent no number. */
+  var BACK_EDGE_LABEL = 'limited retries';
   var GAP = 6;          /* px the drawn line keeps clear of the card edges  */
   var BACK_DEPTH = 40;  /* px the back-edge curve dips below the rail       */
-  var BACK_FROM = 4;    /* 0-based: stage 5 (Begränsat omtag)…              */
-  var BACK_TO = 1;      /* …curves back to stage 2 (Faser med profiler)     */
+  var BACK_FROM = 4;    /* 0-based: stage 5 (Back-edge / limited retries)… */
+  var BACK_TO = 1;      /* …curves back to stage 2 (Phases with profiles)  */
 
   function px(n) {
     return Math.round(n);
@@ -53,6 +53,12 @@
     var desktopMQ = hasMM ? window.matchMedia(DESKTOP_QUERY) : null;
 
     pipeline.classList.add(VIZ_ON);
+    /* Signal animate mode to css/50-motion.css (back-edge label fade lives
+       there and may only hide content while this class is on — reduce/no-IO
+       users keep the static, fully drawn rail). */
+    if (animate) {
+      pipeline.classList.add('viz-animate');
+    }
 
     /* ONE connector layer only: viz.js is the sole drawer. Drop any stray
        svg inside .pipeline that is not our .svg-layer (e.g. a legacy static

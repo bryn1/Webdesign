@@ -1,21 +1,25 @@
 <!DOCTYPE html>
 <!--
-  index.html — page shell with ALL Swedish copy for the sibbamala.com remake
+  index.html — page shell with ALL English copy for the sibbamala.com remake
   (MC 10286.32). Content contract: .audits/202611292047-86804f9f/out/
-  ARCHITECT-PLAN.md §2 (ids/nav) + §4 (exact copy) + §5 (bench honesty);
-  canon: ../spec.md. Section order and ids are the DOM contract.
+  ARCHITECT-PLAN.md §2 (ids/nav) + §4 (exact facts — now rendered in English per
+  the owner directive 2026-11-30: same facts, identical numbers) + §5 (bench
+  honesty); canon: ../spec.md. Section order and ids are the DOM contract.
   FE-B styles: .site-nav, .hero, .keynumbers, #projekt cards, #presentation,
   #kontakt, .site-footer (css/20-nav-hero.css, css/40-repos.css, js/nav.js).
   FE-C styles: .bench, #flode .pipeline + li.stage, .spec-list (css/30-konstant.css,
   css/50-motion.css, js/viz.js, js/reveal.js). Structural classes are minimal
   on purpose — each is documented at its use site.
+  Motion hooks: [data-reveal] sections (reveal.js); [data-stagger] children cascade
+  inside a revealed section (css/50-motion.css); .hero-word = the hero headline
+  words (CSS load entrance); nav condense = html.nav-condensed toggled by js/nav.js.
 -->
-<html lang="sv" class="no-js">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alexander Lektove — AI-arkitekt &amp; systemsbyggare</title>
-  <meta name="description" content="Alexander Lektove — AI-arkitekt & systemsbyggare. Agentflottor som kör på lokal hårdvara, med verifiering av varje steg.">
+  <title>Alexander Lektove — AI Architect &amp; Systems Builder</title>
+  <meta name="description" content="Alexander Lektove — AI Architect & Systems Builder. Agent fleets that run on local hardware, with verification of every step.">
   <!-- Empty data-URI icon: the site makes zero remote requests, this avoids a /favicon.ico 404. -->
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/00-tokens.css">
@@ -31,24 +35,25 @@
 <body>
 
 <!-- Skip-link: first element on the page (10-base.css styles focus reveal). -->
-<a class="skip-link" href="#top">Hoppa till innehåll</a>
+<a class="skip-link" href="#top">Skip to content</a>
 
 <!-- FE-B (20-nav-hero.css): position the bar fixed at top, height
      var(--nav-height), horizontal overflow scroller at 375px (no hamburger).
      js/nav.js sets aria-current="true" on the active link — style via
-     nav a[aria-current="true"]. Bar height must equal --nav-height (10-base.css)
-     so .section scroll-margin-top clears it. -->
+     nav a[aria-current="true"] — and toggles html.nav-condensed on scroll
+     (the bar shrinks slightly; pure CSS state, reduce-inert). Bar height must
+     equal --nav-height (10-base.css) so .section scroll-margin-top clears it. -->
 <header class="site-nav">
-  <nav aria-label="Sidnavigering">
+  <nav aria-label="Site navigation">
     <ul class="site-nav-list">
-      <li><a href="#top">Start</a></li>
-      <li><a href="#metod">Metod</a></li>
+      <li><a href="#top">Home</a></li>
+      <li><a href="#metod">Method</a></li>
       <li><a href="#konstant">Konstant</a></li>
-      <li><a href="#flode">Flöde</a></li>
-      <li><a href="#specialisering">Specialisering</a></li>
-      <li><a href="#projekt">Projekt</a></li>
+      <li><a href="#flode">Flow</a></li>
+      <li><a href="#specialisering">Specialization</a></li>
+      <li><a href="#projekt">Projects</a></li>
       <li><a href="#presentation">Presentation</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#kontakt">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -56,192 +61,197 @@
 <main>
 
   <!-- ===== 1. #top — hero + the three canon keynumbers. FE-B styles (20-nav-hero.css):
-       .hero layout, .hero-quote, .hero-lead, .keynumbers (3-up grid, 1-up at 375px). ===== -->
+       .hero layout, .hero-quote, .hero-lead, .keynumbers (3-up grid, 1-up at 375px).
+       .hero-word spans: the CSS load entrance lifts the headline words in
+       sequence (css/50-motion.css); plain inline words without that file. ===== -->
   <section id="top" class="section hero" aria-labelledby="rubrik-namn">
     <div class="container stack">
-      <p class="hero-quote">"AI används på den data som inte är så viktig.<br>
-        Den viktiga datan får inte lämna rummet."</p>
-      <h1 id="rubrik-namn">Alexander Lektove</h1>
-      <p class="hero-subtitle">AI-arkitekt &amp; systemsbyggare</p>
+      <p class="hero-quote">"AI is used on the data that isn't very important.<br>
+        The important data is never allowed to leave the room."</p>
+      <h1 id="rubrik-namn"><span class="hero-word">Alexander</span> <span class="hero-word">Lektove</span></h1>
+      <p class="hero-subtitle">AI Architect &amp; Systems Builder</p>
       <p class="hero-signature">Alexander Lektove · Karlskrona</p>
-      <p class="hero-lead">Jag bygger agentflottor som kör på lokal hårdvara – och som går att lita på utan att någon läser varje rad de producerar.</p>
+      <p class="hero-lead">I build agent fleets that run on local hardware — and that can be trusted without anyone reading every line they produce.</p>
       <ul class="keynumbers">
-        <li><b>100 %</b> <span>av flottans inferens körs lokalt</span></li>
-        <li><b>2 900+</b> <span>uppdrag spårade på två tavlor</span></li>
-        <li><b>~208 t/s</b> <span>uppmätt genomströmning, 8 spår/maskin</span></li>
+        <li><b>100 %</b> <span>of the fleet's inference runs locally</span></li>
+        <li><b>2 900+</b> <span>tasks tracked on two boards</span></li>
+        <li><b>~208 t/s</b> <span>measured throughput, 8 tracks/machine</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== 2. #metod — mission (copy plan §4.2). Default typography; FE-B may
-       style .mission (mission line) and .note (honest-limits note, smaller). ===== -->
+  <!-- ===== 2. #metod — mission (copy plan §4.2, English rendering — facts
+       identical). [data-stagger] children cascade in when the section reveals. ===== -->
   <section data-reveal id="metod" class="section" aria-labelledby="rubrik-metod">
     <div class="container stack">
-      <h2 id="rubrik-metod">Metod</h2>
-      <p>Verksamheter som inte får lägga sina data i molnet får inte mindre AI än andra — de får ingen alls.</p>
-      <p>Flaskhalsen är inte tillgången till modellen. Den är verifieringen.</p>
-      <p>Arbete kan köras obevakat när det är ett återkommande flöde med ett kontrollerbart "klart". Grindarna är strukturen som gör systemet tillförlitligt.</p>
-      <p class="mission">Genom mekanismer kan frontier-nivåprestanda uppnås till priset av tid. Det kompenseras med flöde, grindar och omtag — inte med magi.</p>
-      <p class="note"><small>Systemet är inte molnfritt av princip. Molnmodeller kan användas i kombination, där de är som bäst — med ett lokalt system finns möjligheten att välja. Systemet är inte säkert bara för att det är lokalt. Nycklar, .env-filer och åtkomst behöver fortfarande hanteras med disciplin.</small></p>
+      <h2 id="rubrik-metod" data-stagger>Method</h2>
+      <p data-stagger>Businesses that are not allowed to put their data in the cloud do not get less AI than others — they get none at all.</p>
+      <p data-stagger>The bottleneck is not access to the model. It is the verification.</p>
+      <p data-stagger>Work can run unattended when it is a recurring flow with a controllable "done". The gates are the structure that makes the system reliable.</p>
+      <p class="mission" data-stagger>Through mechanisms, frontier-level performance is achievable — at the cost of time. It is compensated with flow, gates and retries — not with magic.</p>
+      <p class="note" data-stagger><small>The system is not cloud-free by principle. Cloud models can be used in combination, where they are at their best — with a local system there is the option to choose. The system is not secure just because it is local. Keys, .env files and access still need to be handled with discipline.</small></p>
     </div>
   </section>
 
   <!-- ===== 3. #konstant — headline card + bench block (copy plan §4.3 + §5, exact
-       wording). FE-B: article.card. FE-C (30-konstant.css) styles the bench block:
-       .bench = card surface; .bench-figure = the headline number line;
-       .bench-flag-preliminary "PRELIMINÄRT" MUST carry the
-       SAME visual weight as the bench number — never de-emphasize it. .bench-fine = small print. ===== -->
+        wording rules — English rendering, numbers byte-identical). FE-B: article.card.
+        FE-C (30-konstant.css) styles the bench block:
+        .bench = card surface; .bench-figure = the headline number line;
+        .bench-flag-preliminary "PRELIMINARY" MUST carry the
+        SAME visual weight as the bench number — never de-emphasize it. .bench-fine = small print. ===== -->
   <section data-reveal id="konstant" class="section" aria-labelledby="rubrik-konstant">
     <div class="container stack">
-      <h2 id="rubrik-konstant">Konstant</h2>
-      <article class="card">
-        <h3>Din agents "klart" är ett påstående. konstant gör det till ett verifierat resultat.</h3>
-        <p>konstant lägger sig ett lager ovanför din agent-harness och avgör vad agenten gör härnäst, i vilka faser, och om arbetet verkligen är klart — med kod som läser artefakter i stället för att fråga en modell.</p>
-        <p>En kontroll som inte kan fela är ingen kontroll — varje grindregel levereras med ett test som måste bli rött.</p>
+      <h2 id="rubrik-konstant" data-stagger>Konstant</h2>
+      <article class="card" data-stagger>
+        <h3>Your agent's "done" is a claim. konstant turns it into a verified result.</h3>
+        <p>konstant sits one layer above your agent harness and decides what the agent does next, in which phases, and whether the work is actually done — with code that reads artifacts instead of asking a model.</p>
+        <p>A check that cannot fail is not a check — every gate rule ships with a test that must go red.</p>
         <p><a href="https://github.com/bryn1/konstant">github.com/bryn1/konstant</a></p>
       </article>
-      <div class="bench">
+      <div class="bench" data-stagger>
         <p class="bench-figure">
           <span class="bench-number">92,9 %</span>
-          <span class="bench-flag-preliminary">PRELIMINÄRT</span>
-          <span class="bench-caption">konstant v0.2.0 (full pipeline) · SWE-bench Verified · 78/84 uppgifter</span>
+          <span class="bench-flag-preliminary">PRELIMINARY</span>
+          <span class="bench-caption">konstant v0.2.0 (full pipeline) · SWE-bench Verified · 78/84 tasks</span>
         </p>
-        <p class="bench-note">Preliminärt — kampanjen pågår; en bedömd omgång per uppgift så här långt; delmängd av SWE-bench Verified (hållna uppgifter), inte hela 500. Inte ett model-card-värde.</p>
-        <p class="bench-compare">Vanilljin: <b>56 %</b> komplett — mini-swe-agent vanilla-contract på samma modell; 50 hållna uppgifter × 4 köningar. <small>Parvis samma-uppgiftsjämförelse: 34 överlappande uppgifter.</small></p>
-        <p class="bench-deepswe">DeepSWE-kampanj (113 uppgifter) pågående — resultaten publiceras när de är bedömda, jämförbara mot frontier-modellernas benchmark-siffror.</p>
-        <p class="bench-fine"><small>Modell: qwen3.8-flash-next. Grading: officiell swebench F2P/P2P.</small></p>
+        <p class="bench-note">Preliminary — the campaign is ongoing; one graded run per task so far; a subset of SWE-bench Verified (held-out tasks), not the full 500. Not a model-card number.</p>
+        <p class="bench-compare">Vanilla baseline: <b>56 %</b> complete — mini-swe-agent on the vanilla contract, same model; 50 held-out tasks × 4 runs. <small>Paired same-task comparison: 34 overlapping tasks.</small></p>
+        <p class="bench-deepswe">DeepSWE-class campaign (113 tasks) ongoing — results will be published once graded, comparable against frontier-model benchmark numbers.</p>
+        <p class="bench-fine"><small>Model: qwen3.8-flash-next. Grading: official swebench F2P/P2P.</small></p>
       </div>
     </div>
   </section>
 
-  <!-- ===== 4. #flode — konstant pipeline (stage labels plan §3, sublabels §4.4;
-       stage 5 wording §3 "begränsat antal omtag", retry line canon §Så ruttas).
-       FE-C (30-konstant.css + 50-motion.css + js/viz.js) owns ALL styling/animation:
-       .pipeline = relative container. Desktop: ol.stage-list = horizontal 6-stage
-       rail; li.stage = one stage node (h3 = stage, p.stage-label = sublabel);
-       svg.pipeline-rail sits absolutely over the row (aria-hidden; geometry below
-       assumes 6 equal columns in a 1200x96 box — FE-C may rescale via CSS).
-       js/viz.js adds .is-active per stage; draw paths with stroke-dashoffset.
-       375px: vertical stack (CSS media query, same nodes; rail may be hidden).
-       reduce/JS-off: all stages shown at once, connectors static. ===== -->
+  <!-- ===== 4. #flode — konstant pipeline (stage labels per the owner directive
+        2026-11-30 pinned English; sublabels translated from plan §4.4, facts identical).
+        FE-C (30-konstant.css + 50-motion.css + js/viz.js) owns ALL styling/animation:
+        .pipeline = relative container. Desktop: ol.stage-list = horizontal 6-stage
+        rail; li.stage = one stage node (h3 = stage, p.stage-label = sublabel);
+        the SVG connector layer is created inside .pipeline by js/viz.js (aria-hidden;
+        geometry computed from live layout — never two connector layers).
+        js/viz.js adds .is-active per stage; draw paths with stroke-dashoffset.
+        375px: vertical stack (CSS media query, same nodes; rail may be hidden).
+        reduce/JS-off: all stages shown at once, connectors static. ===== -->
   <section data-reveal id="flode" class="section" aria-labelledby="rubrik-flode">
     <div class="container stack">
-      <h2 id="rubrik-flode">Så fungerar konstant</h2>
-      <div class="pipeline">
+      <h2 id="rubrik-flode" data-stagger>How konstant works</h2>
+      <div class="pipeline" data-stagger>
         <ol class="stage-list">
           <li class="stage">
-            <h3>Uppgiftsgrind</h3>
-            <p class="stage-label">Deterministisk klassificering — uppgiften hamnar i rätt fasplan med rätt profil.</p>
+            <h3>Task gate</h3>
+            <p class="stage-label">Deterministic classification — the task lands in the right phase plan with the right profile.</p>
           </li>
           <li class="stage">
-            <h3>Faser med profiler</h3>
-            <p class="stage-label">Fasta faser per uppgiftstyp — en agentprofil per fas.</p>
+            <h3>Phases with profiles</h3>
+            <p class="stage-label">Fixed phases per task type — one agent profile per phase.</p>
           </li>
           <li class="stage">
-            <h3>Artefakter läses — inte frågas</h3>
-            <p class="stage-label">Läser vad som faktiskt hände — inte vad som påstods.</p>
+            <h3>Artifacts, not promises</h3>
+            <p class="stage-label">Reads what actually happened — not what was claimed.</p>
           </li>
           <li class="stage">
-            <h3>DoD-kontroll</h3>
-            <p class="stage-label">13 mekaniska Definition-of-Done-regler. Ingen modell inblandad.</p>
+            <h3>DoD check</h3>
+            <p class="stage-label">13 mechanical Definition-of-Done rules. No model involved.</p>
           </li>
           <li class="stage">
-            <h3>Begränsat omtag</h3>
-            <p class="stage-label">Begränsat antal omtag. Faller en grind går kedjan tillbaka, inte vidare.</p>
+            <h3>Back-edge (limited retries)</h3>
+            <p class="stage-label">A limited number of retries. If a gate fails, the chain goes back — not forward.</p>
           </li>
           <li class="stage">
-            <h3>Verifierad</h3>
-            <p class="stage-label">Som stängt arbetet kan bara falla — aldrig gå vidare. Verifieringen skrevs före arbetet.</p>
+            <h3>Verified</h3>
+            <p class="stage-label">What has been closed can only fail — never pass. The verification was written before the work.</p>
           </li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- ===== 5. #specialisering — headline plan §4.6; bullets reuse the §4.4 sublabels
-       verbatim (no new claims). FE-C (30-konstant.css) styles .spec-list. ===== -->
+  <!-- ===== 5. #specialisering — headline plan §4.6 (English rendering of the
+        owner's words); bullets reuse the §4.4 sublabels (no new claims).
+        FE-C (30-konstant.css) styles .spec-list. ===== -->
   <section data-reveal id="specialisering" class="section" aria-labelledby="rubrik-specialisering">
     <div class="container stack">
-      <h2 id="rubrik-specialisering">Specialisering</h2>
-      <p class="lead">Rätt sak händer i rätt ordning — med verifiering av varje steg.</p>
-      <ul class="spec-list">
-        <li><strong>Uppgiftsgrind.</strong> Deterministisk klassificering — uppgiften hamnar i rätt fasplan med rätt profil.</li>
-        <li><strong>Faser med profiler.</strong> Fasta faser per uppgiftstyp — en agentprofil per fas.</li>
-        <li><strong>Artefakter läses — inte frågas.</strong> Läser vad som faktiskt hände — inte vad som påstods.</li>
-        <li><strong>DoD-kontroll.</strong> 13 mekaniska Definition-of-Done-regler. Ingen modell inblandad.</li>
-        <li><strong>Begränsat omtag.</strong> Begränsat antal omtag. Faller en grind går kedjan tillbaka, inte vidare.</li>
-        <li><strong>Verifierad.</strong> Som stängt arbetet kan bara falla — aldrig gå vidare. Verifieringen skrevs före arbetet.</li>
+      <h2 id="rubrik-specialisering" data-stagger>Specialization</h2>
+      <p class="lead" data-stagger>The right thing happens in the right order — with verification of every step.</p>
+      <ul class="spec-list" data-stagger>
+        <li><strong>Task gate.</strong> Deterministic classification — the task lands in the right phase plan with the right profile.</li>
+        <li><strong>Phases with profiles.</strong> Fixed phases per task type — one agent profile per phase.</li>
+        <li><strong>Artifacts, not promises.</strong> Reads what actually happened — not what was claimed.</li>
+        <li><strong>DoD check.</strong> 13 mechanical Definition-of-Done rules. No model involved.</li>
+        <li><strong>Back-edge (limited retries).</strong> A limited number of retries. If a gate fails, the chain goes back — not forward.</li>
+        <li><strong>Verified.</strong> What has been closed can only fail — never pass. The verification was written before the work.</li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== 6. #projekt — repo cards (order plan §2/§4.5/§4.7), canon one-liners from
-       ../spec.md (facts unchanged), Senaste strip = fetched GitHub API descriptions.
-       FE-B (40-repos.css) styles .card-grid (1-col mobile / 2/3-col desktop),
-       article.card (--radius-lg + --shadow-sm) and .repo-strip. ===== -->
+  <!-- ===== 6. #projekt — repo cards (order plan §2/§4.5/§4.7), canon facts from
+        ../spec.md (numbers unchanged, English rendering), Senaste/Latest strip =
+        fetched GitHub API descriptions. FE-B (40-repos.css) styles .card-grid
+        (1-col mobile / 2/3-col desktop), article.card (--radius-lg + --shadow-sm)
+        and .repo-strip. ===== -->
   <section data-reveal id="projekt" class="section" aria-labelledby="rubrik-projekt">
     <div class="container stack">
-      <h2 id="rubrik-projekt">Projekt</h2>
-      <div class="card-grid">
+      <h2 id="rubrik-projekt" data-stagger>Projects</h2>
+      <div class="card-grid" data-stagger>
         <article class="card">
           <h3>konstant</h3>
-          <p>konstant lägger sig ett lager ovanför din agent-harness och avgör vad agenten gör härnäst, i vilka faser, och om arbetet verkligen är klart — med kod som läser artefakter i stället för att fråga en modell.</p>
-          <p class="card-links"><a href="#konstant">Benchmark</a> <a href="https://github.com/bryn1/konstant">Kod</a></p>
+          <p>konstant sits one layer above your agent harness and decides what the agent does next, in which phases, and whether the work is actually done — with code that reads artifacts instead of asking a model.</p>
+          <p class="card-links"><a href="#konstant">Benchmark</a> <a href="https://github.com/bryn1/konstant">Code</a></p>
         </article>
         <article class="card">
           <h3>talkshow (blcc)</h3>
-          <p>blcc — en C-compiler i ren stdlib-Python som kompilerar C för Linux x86-64: statiska fristående ELF-binärer via raw syscalls, utan libc. Dokumenterad C-delmen; 2 411 tester, varav en GCC-differentialsvit mot linux-5.10:as preprocessing. Att kompilera Linux-källkoden är uttryckligen utanför omfattningen.</p>
-          <p class="card-links"><a href="https://github.com/bryn1/talkshow">Kod</a></p>
+          <p>blcc — a C compiler in pure stdlib Python that compiles C for Linux x86-64: static, freestanding ELF binaries via raw syscalls, without libc. A documented C subset; 2 411 tests, including a GCC-differential suite against the preprocessing of linux-5.10. Compiling the Linux kernel source is explicitly out of scope.</p>
+          <p class="card-links"><a href="https://github.com/bryn1/talkshow">Code</a></p>
         </article>
         <article class="card">
           <h3>bevis</h3>
-          <p>Ett ärende kan inte stängas utan ett kommando, dess exitkod och dess utdata — beviset lagras på ärendet. Det räcker inte att påstå att arbetet är gjort. Ingen modell, ingen API-nyckel, ingen GPU.</p>
-          <p class="card-links"><a href="https://github.com/bryn1/bevis">Kod</a></p>
+          <p>A case cannot be closed without a command, its exit code and its output — the evidence is stored on the case. Claiming that the work is done is not enough. No model, no API key, no GPU.</p>
+          <p class="card-links"><a href="https://github.com/bryn1/bevis">Code</a></p>
         </article>
         <article class="card">
           <h3>skola.sibbamala.com</h3>
-          <p>Lärplattform för högstadiet i fysik, teknik och matematik: lektioner, uppgifter och pluggning mot Lgr22, med en AI-lärare som baserar sina svar på lärarens material.</p>
+          <p>Learning platform for the upper school years in physics, technology and mathematics: lessons, assignments and study practice aligned to Lgr22, with an AI teacher that bases its answers on the teacher's material.</p>
           <p class="card-links"><a href="https://skola.sibbamala.com">Demo</a></p>
         </article>
         <article class="card">
           <h3>np.sibbamala.com</h3>
-          <p>Övning inför nationella prov: gratis övningsfrågor med facit och bedömningsanvisning, över flera ämnen. Ingen inloggning, inget du skriver sparas.</p>
+          <p>Practice for the national exams: free practice questions with answers and grading rubrics, across several subjects. No login, nothing you write is saved.</p>
           <p class="card-links"><a href="https://np.sibbamala.com">Demo</a></p>
         </article>
         <article class="card">
           <h3>Rocket Stock Scanner</h3>
-          <p>Aktiescanner som poängsätter aktier mot 34 tekniska indikatorer, med backtesting och rapportgenerering. Den publicerade sidan är en skrivskyddad ögonblicksbild av en körning.</p>
-          <p class="card-links"><a href="https://sibbamala.com/rocket/">Demo</a> <a href="https://github.com/bryn1/Rocket">Kod</a></p>
+          <p>Stock scanner that scores equities against 34 technical indicators, with backtesting and report generation. The published page is a read-only snapshot of a run.</p>
+          <p class="card-links"><a href="https://sibbamala.com/rocket/">Demo</a> <a href="https://github.com/bryn1/Rocket">Code</a></p>
         </article>
         <article class="card">
           <h3>Sea View Hotel Booking</h3>
-          <p>Webbaserat bokningssystem för hotellrum: alla rum och deras status, bokning över ett datumintervall, redigering och avbokning. Demon körs på syntetiska data.</p>
-          <p class="card-links"><a href="https://sibbamala.com/hotell/">Demo</a> <a href="https://github.com/bryn1/Hotell">Kod</a></p>
+          <p>Web-based booking system for hotel rooms: every room and its status, booking over a date range, editing and cancellation. The demo runs on synthetic data.</p>
+          <p class="card-links"><a href="https://sibbamala.com/hotell/">Demo</a> <a href="https://github.com/bryn1/Hotell">Code</a></p>
         </article>
         <article class="card">
-          <h3>CAD-filkonvertering</h3>
-          <p>Webapp som konverterar CAD-filer: läser STEP, IGES och BREP och skriver nio format — matrisen byggs fas för fas av agentflottan.</p>
-          <p class="card-links"><a href="https://sibbamala.com/cad/">Demo</a> <a href="https://github.com/bryn1/Cad">Kod</a></p>
+          <h3>CAD file conversion</h3>
+          <p>Web app that converts CAD files: reads STEP, IGES and BREP and writes nine formats — the matrix is built phase by phase by the agent fleet.</p>
+          <p class="card-links"><a href="https://sibbamala.com/cad/">Demo</a> <a href="https://github.com/bryn1/Cad">Code</a></p>
         </article>
         <article class="card">
-          <h3>Bibliotek</h3>
-          <p>Bibliotekshemsida med katalog och utlåning. Demon körs på syntetiska data.</p>
-          <p class="card-links"><a href="https://sibbamala.com/bibliotek/">Demo</a> <a href="https://github.com/bryn1/Bibliotek">Kod</a></p>
+          <h3>Library</h3>
+          <p>Library website with catalog and lending. The demo runs on synthetic data.</p>
+          <p class="card-links"><a href="https://sibbamala.com/bibliotek/">Demo</a> <a href="https://github.com/bryn1/Bibliotek">Code</a></p>
         </article>
         <article class="card">
           <h3>Sensor</h3>
-          <p>Firmware för temperaturövervakning med DS18B20-givare på Raspberry Pi Pico W. Koden ligger i ett privat repo — ingen publik länk.</p>
+          <p>Firmware for temperature monitoring with DS18B20 sensors on a Raspberry Pi Pico W. The code lives in a private repo — no public link.</p>
         </article>
         <article class="card">
           <h3>FutureCraft</h3>
-          <p>Voxelsandlåda i webbläsaren, byggd på Three.js — ingen installation.</p>
-          <p class="card-links"><a href="https://sibbamala.com/futurecraft/">Demo</a> <a href="https://github.com/bryn1/futurecraft">Kod</a></p>
+          <p>Voxel sandbox in the browser, built on Three.js — no installation.</p>
+          <p class="card-links"><a href="https://sibbamala.com/futurecraft/">Demo</a> <a href="https://github.com/bryn1/futurecraft">Code</a></p>
         </article>
       </div>
-      <!-- Senaste: name + the GitHub API's own description, trimmed (fetched 2026-11-29).
+      <!-- Latest: name + the GitHub API's own description, trimmed (fetched 2026-11-29).
            Last-animal has no API description — shown name + link only, invented nothing. -->
-      <h3>Senaste</h3>
-      <ul class="repo-strip">
+      <h3 data-stagger>Latest</h3>
+      <ul class="repo-strip" data-stagger>
         <li><a href="https://github.com/bryn1/Last-animal">Last-animal</a></li>
         <li><a href="https://github.com/bryn1/babayaga">babayaga</a> — Baba Yaga — original-IP dark-fantasy ARPG (D2-LoD-class mechanics), sim-first C#/.NET + Godot (planned).</li>
         <li><a href="https://github.com/bryn1/gatewardens">gatewardens</a> — Clean-room free-to-play-forever action tower defense in the Dungeon Defenders vein (Godot 4 web export).</li>
@@ -252,26 +262,29 @@
   </section>
 
   <!-- ===== 7. #presentation — live link strip (FE-B: 40-repos.css styles
-       .presentation-strip as a full-width band). ===== -->
+       .presentation-strip as a full-width band). The deck title "Autonom AI-OS"
+       is the work's published name — kept as a proper name. ===== -->
   <section data-reveal id="presentation" class="section" aria-labelledby="rubrik-presentation">
     <div class="container stack">
-      <h2 id="rubrik-presentation">Presentation</h2>
-      <p class="presentation-strip">Föreläsningens bildspel <strong>"Autonom AI-OS"</strong>, publicerat som bildspel i webbläsaren på <a href="https://sibbamala.com/presentation/">https://sibbamala.com/presentation/</a>.</p>
+      <h2 id="rubrik-presentation" data-stagger>Presentation</h2>
+      <p class="presentation-strip" data-stagger>The lecture's slide deck <strong>"Autonom AI-OS"</strong>, published as a slideshow in the browser at <a href="https://sibbamala.com/presentation/">https://sibbamala.com/presentation/</a>.</p>
     </div>
   </section>
 
-  <!-- ===== 8. #kontakt — e-post + GitHub ONLY (canon: "Inga andra får dyka upp"),
-       both invitation quotes verbatim. FE-B styles .contact-channels. ===== -->
+  <!-- ===== 8. #kontakt — email + GitHub ONLY (canon rule: no other channels may
+       appear), invitation quotes (first translated from canon, second = the
+       owner's pinned English line from the 2026-11-30 directive).
+       FE-B styles .contact-channels. ===== -->
   <section data-reveal id="kontakt" class="section" aria-labelledby="rubrik-kontakt">
     <div class="container stack">
-      <h2 id="rubrik-kontakt">Kontakt</h2>
-      <ul class="contact-channels">
-        <li>E-post: <a href="mailto:alexander@sibbamala.com">alexander@sibbamala.com</a></li>
+      <h2 id="rubrik-kontakt" data-stagger>Contact</h2>
+      <ul class="contact-channels" data-stagger>
+        <li>Email: <a href="mailto:alexander@sibbamala.com">alexander@sibbamala.com</a></li>
         <li>GitHub: <a href="https://github.com/bryn1">https://github.com/bryn1</a></li>
       </ul>
-      <blockquote><p>Jag tar gärna ett förutsättningslöst samtal om vad som skulle gå att köra lokalt hos er — vad som är realistiskt, vad det kräver i hårdvara, och vad som inte är värt besväret.</p></blockquote>
-      <blockquote><p>Har ni ett återkommande flöde med ett kontrollerbart "klart" är det den bästa starten.</p></blockquote>
-      <p class="note">Karlskrona</p>
+      <blockquote data-stagger><p>I gladly take a no-assumptions conversation about what could run locally at your site — what is realistic, what it requires in hardware, and what is not worth the hassle.</p></blockquote>
+      <blockquote data-stagger><p>Have a system that needs to hold — let's talk.</p></blockquote>
+      <p class="note" data-stagger>Karlskrona, Sweden</p>
     </div>
   </section>
 
