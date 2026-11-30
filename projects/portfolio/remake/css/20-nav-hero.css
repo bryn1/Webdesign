@@ -2,11 +2,8 @@
    contract, §6 file list). Colors reference css/00-tokens.css (design-baseline token
    names) only — this file carries zero color literals. Transitions are interactive
    only, 150 ms, and registered inside a prefers-reduced-motion: no-preference guard;
-   section-reveal motion belongs to css/50-motion.css (FE-C) and appears nowhere here. */
-
-:root {
-  --nav-height: 3.5rem; /* fixed bar height — the scroll-margin-top contract value (§2) */
-}
+   section-reveal motion belongs to css/50-motion.css (FE-C) and appears nowhere here.
+   --nav-height is declared ONCE in css/10-base.css (P4 fix: duplicate removed). */
 
 /* ---------- fixed nav bar: 8 anchors, scroll-spy target (js/nav.js) ---------- */
 

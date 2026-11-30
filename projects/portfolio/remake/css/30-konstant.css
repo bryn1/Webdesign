@@ -6,16 +6,23 @@
    Zero hex colors: var(--…) design-baseline tokens only (QA greps).
 
    ── BENCH BLOCK CLASS CONTRACT (FE-A markup, plan §5) ──
-   FE-A writes inside the #konstant card:
-     <aside class="bench-card">
-       <span class="bench-number">92,6 %</span>
-       <span class="bench-flag-preliminary">PRELIMINÄRT</span>
-       <p class="bench-fine">Preliminärt — kampanjen pågår; …</p>
-     </aside>
-   Design rule (plan §5): .bench-flag-preliminary sits at EQUAL visual weight
-   with .bench-number — same size, same weight, --warning color — so the
-   number never reads without its preliminary label. .bench-fine is the §5
-   fine print (breaks to its own line).
+   FE-A writes below the #konstant headline card (cycle-3: selectors match
+   the live markup — the contract IS the markup, index.html §3):
+     <div class="bench">
+       <p class="bench-figure">
+         <span class="bench-number">92,6 %</span>
+         <span class="bench-flag-preliminary">PRELIMINÄRT</span>
+         <span class="bench-caption">konstant v0.2.0 … · 75/81 uppgifter</span>
+       </p>
+       <p class="bench-note">Preliminärt — kampanjen pågår; …</p>
+       <p class="bench-compare">Vanilljin: 56 % …</p>
+       <p class="bench-deepswe">DeepSWE-kampanj …</p>
+       <p class="bench-fine"><small>Modell: … Grading: …</small></p>
+     </div>
+   .bench is the card surface (bg/border/radius/padding tokens). Design rule
+   (plan §5): .bench-flag-preliminary sits at EQUAL visual weight with
+   .bench-number — same size, same weight, --warning color — so the number
+   never reads without its preliminary label (QA-grep'd rule).
 
    ── PIPELINE DOM ASSUMPTION (plan §2–§3, cycle-2 fix) ──
    #flode .pipeline = relative container; ol.stage-list = the layout grid
@@ -51,16 +58,41 @@
 
 /* ── Bench block (see class contract in the header) ──────────────────────── */
 
-#konstant .bench-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: var(--space-4);
-  row-gap: var(--space-2);
+/* .bench — the card surface grouping the whole honesty block (P2-1 fix:
+   selector now matches the live markup class `bench`, index.html §3). */
+#konstant .bench {
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: var(--space-4);
+}
+
+#konstant .bench > * + * {
+  margin-top: var(--space-2);
+}
+
+/* The figure line: number + flag + caption share one baseline row. */
+#konstant .bench-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+}
+
+#konstant .bench-caption {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-normal);
+  line-height: var(--lh-normal);
+}
+
+#konstant .bench-note,
+#konstant .bench-compare,
+#konstant .bench-deepswe {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--lh-relaxed);
 }
 
 /* Equal visual weight: one shared size + weight for number and label. */
@@ -82,7 +114,6 @@
 }
 
 #konstant .bench-fine {
-  flex-basis: 100%;
   color: var(--text-secondary);
   font-size: var(--text-xs);
   line-height: var(--lh-relaxed);

@@ -17,8 +17,11 @@ visualization markup, repo cards, presentation strip, contact.
   §2 DOM/ids, §3 tokens + motion, §4 exact copy, §5 **bench honesty contract**.
 - `.audits/202611292047-86804f9f/out/bench-numbers.json` — the ONLY bench source.
   Shown: 92,6 % (75/81, PRELIMINÄRT), vanilla 56 %, DeepSWE 113 ongoing, model
-  qwen3.8-flash-next, official swebench F2P/P2P grading. The 88,9 % v0.1.0-era
-  figure and any v0.1.0-vs-v0.2.0 A/B framing are FORBIDDEN (not context-equivalent).
+  qwen3.8-flash-next, official swebench F2P/P2P grading. The retired pre-v0.2.0
+  headline figure (quoted from the first campaign, not reproduced here — the
+  point is the ban, not the number) and any first-campaign-vs-v0.2.0 A/B
+  framing are FORBIDDEN (not context-equivalent). Grep-to-zero: the retired
+  figure's digits must not appear anywhere in this tree.
 - Fetched READMEs: `bryn1/konstant` (site copy uses the README, not the stale GH
   API description) and `bryn1/talkshow` (blcc card; kernel compilation explicitly
   out of scope). Senaste strip: the GitHub API's own repo descriptions, trimmed.
@@ -34,9 +37,11 @@ visualization markup, repo cards, presentation strip, contact.
 
 - `--nav-height` (10-base.css) — the fixed bar height; anchor targets clear it via
   `scroll-margin-top`.
-- `#flode .pipeline`, `ol.stage-list`, `li.stage` (`h3` + `p.stage-label`),
-  `svg.pipeline-rail` — the stage rail FE-C animates with `.is-active`.
+- `#flode .pipeline`, `ol.stage-list`, `li.stage` (`h3` + `p.stage-label`) — the
+  stage rail FE-C animates with `.is-active`; js/viz.js creates the ONE
+  `svg.svg-layer` connector layer inside `.pipeline` (never two).
 - `article.card`, `.card-grid`, `.repo-strip`, `.keynumbers`, `.bench` — the surfaces
-  FE-B/FE-C style; `.bench-flag` (PRELIMINÄRT) must keep equal visual weight with the number.
+  FE-B/FE-C style; `.bench-flag-preliminary` (PRELIMINÄRT) must keep equal visual
+  weight with `.bench-number`.
 - `css/00-tokens.css` is the ONLY file with hex colors (design-baseline verbatim);
   every other file uses tokens only.
