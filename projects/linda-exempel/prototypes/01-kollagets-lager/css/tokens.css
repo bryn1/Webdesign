@@ -1,0 +1,117 @@
+/* ============================================================
+   Linda Exempel — 01-kollagets-lager
+   tokens.css — the ONE token block. Raw colour hex/rgba exists
+   ONLY inside :root in this whole prototype (gate gb3 / baseline B1).
+   Every value here is sampled from _assets/linda-konstverk2026.jpg
+   (the painting is the design system — PRODUCT.md brand commitment).
+   ============================================================ */
+
+/* Self-hosted display+text face: Charis SIL, SIL OFL 1.1 (license + provenance
+   in assets/fonts/). Local files only — zero remote requests. */
+@font-face {
+  font-family: "Charis SIL";
+  src: url("../assets/fonts/CharisSIL-Regular-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Charis SIL";
+  src: url("../assets/fonts/CharisSIL-Bold-subset.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- paper ground ---- */
+  --paper: #f5efe1;          /* ivory paper, the album page */
+  --paper-sage: #e9ecdf;     /* sage wash ground (Om konsten)   */
+  --paper-rose: #f0e4dd;     /* dusty-rose wash ground (Sålda)  */
+  --paper-blue: #e3ebf2;     /* powder-blue wash (Om Linda)     */
+
+  /* ---- charcoal pencil ink ---- */
+  --ink: #2a241d;            /* body text, focus ring, dark close */
+  --ink-soft: #544a3d;       /* secondary text (7.56:1 on paper)  */
+  --ink-djup: #1b1712;       /* hover shade of --ink              */
+  --pennan: #8f8577;         /* pencil hairline / dashed slot     */
+
+  /* ---- family 1: ockra (mustard + lemon acrylic fields) ---- */
+  --ockra: #a7702f;          /* acrylic field (painting sample)   */
+  --ockra-ljus: #c89523;     /* mustard light field               */
+  --citron: #d3c943;         /* lemon aquarell (painting sample)  */
+  --ockra-djup: #7e5220;     /* hover shade, same family          */
+  --tape: rgba(200, 149, 35, 0.45);   /* the one ornament's skin  */
+
+  /* ---- family 2: kall-blå (powder blue) ---- */
+  --blatt: #b4cee6;          /* powder-blue rectangle (sampled)   */
+
+  /* ---- family 3: mjuk-jord (dusty rose + sage) ---- */
+  --rosa: #ab8977;           /* dusty rose (painting sample)      */
+  --salvia: #b3baaa;         /* sage (painting sample)            */
+
+  /* ---- the one accent: vermilion (red painted arc) ---- */
+  --vermilion: #bb3126;      /* arc sample #be2d30 on photo       */
+  --vermilion-dark: #94281c; /* hover shade of the accent         */
+
+  /* ---- derived tints (named, so components never write literals) ---- */
+  --linje: rgba(42, 36, 29, 0.16);      /* hairline rule          */
+  --slot: rgba(42, 36, 29, 0.045);      /* empty-slot paper inlay */
+  --text-dark: rgba(245, 239, 225, 0.78); /* dim paper on ink (footer) */
+
+  /* ---- type roles (baseline B3) ---- */
+  --font-display: "Charis SIL", "Bitstream Charter", Georgia, serif;
+  --font-body: "Charis SIL", "Bitstream Charter", Georgia, serif;
+  --font-micro: system-ui, "Segoe UI", "Helvetica Neue", Arimo, "DejaVu Sans", sans-serif;
+  --font-hand: "Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", "Z003", cursive;
+
+  --t-display-size: 34px;    /* stepped at --bp-sm / --bp-lg     */
+  --t-display-lh: 1.08;
+  --t-display-ls: -0.015em;
+  --t-display-ws: 0.06em;
+
+  --t-body-size: 17px;
+  --t-body-lh: 1.65;
+  --t-body-ls: 0;
+
+  --t-micro-size: 14px;
+  --t-micro-ls: 0.09em;
+
+  --t-hand-size: 17px;
+  --t-hand-ls: 0.01em;
+
+  /* ---- scene/content rhythm (baseline B6; ratio 120:44 ≈ 2.7×) ---- */
+  --pad-scene: 120px;
+  --pad-content: 44px;
+  --scene-min: 62vh;
+  --gap-block: 28px;
+  --gap-tight: 10px;
+
+  /* ---- motion budget (baseline B7: 3 families, 2 delays max) ---- */
+  --dur-reveal: 320ms;
+  --delay-0: 0ms;
+  --delay-1: 90ms;
+  --dur-lyft: 140ms;
+  --dur-breathe: 26s;
+  --ease-ut: cubic-bezier(0.16, 0.84, 0.44, 1); /* settles once, no bounce */
+
+  /* ---- breakpoint vocabulary (gb7 — the only media px in the page) ---- */
+  --bp-sm: 600px;
+  --bp-md: 900px;
+  --bp-lg: 1200px;
+}
+
+/* One @media re-step of the display role + scene padding (B3/B6 stepped
+   numbers; selector stays :root so the token block remains the single home). */
+@media (min-width: 600px) {
+  :root {
+    --t-display-size: 44px;
+    --pad-scene: 96px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --t-display-size: 52px;
+    --pad-scene: 120px;
+  }
+}

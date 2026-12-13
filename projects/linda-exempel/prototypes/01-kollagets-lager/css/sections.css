@@ -1,0 +1,254 @@
+/* ============================================================
+   sections.css — header, hero, gallery, archive, method, bio,
+   contact, footer + responsive (media px ONLY 600/900/1200 = the
+   --bp-* vocabulary, gate gb7).
+   ============================================================ */
+
+/* ---- header: the album cover spine, static (no sticky family) ---- */
+.site-head {
+  border-block-end: 1px solid var(--linje);
+  background-color: var(--paper);
+}
+.site-head .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 18px;
+}
+.ordmarka {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.site-nav a {
+  font-family: var(--font-micro);
+  font-size: var(--t-micro-size);
+  font-weight: 600;
+  letter-spacing: var(--t-micro-ls);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-block: 4px;
+}
+.site-nav a:hover { text-decoration-line: underline; }
+
+/* ---- hero: the open album page ---- */
+.hero { display: grid; gap: 34px; }
+.hero-text .positionering {
+  font-size: calc(var(--t-body-size) * 1.18);
+  line-height: 1.5;
+  max-width: 42ch;
+}
+.hero-art { margin-inline: auto; width: 100%; max-width: 460px; }
+.hero-notering { margin-block-start: 18px; }
+/* the WHOLE work stays true-ratio; the plate is capped so hero + both CTAs
+   and the mounted work fit one viewport at 1440 (B10), full at 375. */
+.hero-art .plate { display: flex; justify-content: center; }
+.hero-art .plate img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(58vh, 560px);
+}
+
+/* ---- Konstverken ---- */
+.verks-kort { display: grid; gap: 30px; margin-block-start: 10px; }
+.verks-bild { max-width: 560px; width: 100%; margin-inline: auto; }
+.bestaell { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-block: 18px 4px; }
+.bestaell .mikro-not { color: var(--ink-soft); }
+
+.avsnitts-intro { max-width: 62ch; }
+
+/* Detaljer: crops of the SAME work — labelled as detaljer, never works. */
+.detalj-intro { margin-block-end: 20px; }
+.detalj-grid { display: grid; gap: 26px 20px; }
+.detalj { max-width: 420px; }
+.detalj figcaption { margin-block-start: 10px; }
+
+/* Fler verk — the honest empty state: a mounted empty slot. */
+.tomt-slot {
+  border: 2px dashed var(--pennan);
+  background-color: var(--slot);
+  min-height: 210px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 30px 22px;
+  max-width: 560px;
+}
+.tomt-slot p { margin: 0; }
+
+/* ---- Sålda: demo archive, stamped ---- */
+.verks-etuett { margin-block-start: 14px; }
+.demo-band {
+  display: inline-block;
+  border: 2px dashed var(--pennan);
+  padding: 10px 16px;
+  margin-block: 4px 22px;
+  max-width: 62ch;
+}
+.demo-band p { margin: 6px 0 0; }
+.salda-kort { max-width: 560px; }
+.stamp-inramare { position: relative; }
+.stamp {
+  position: absolute;
+  top: 16%;
+  left: 10%;
+  background-color: var(--vermilion);
+  color: var(--paper);
+  font-family: var(--font-micro);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 6px 18px 7px;
+  border: 2px solid var(--vermilion-dark);
+  z-index: 3;
+}
+
+/* ---- Om konsten: the method as a numbered sheet fan (signature) ---- */
+.lager { list-style: none; margin: 26px 0 0; padding: 0; }
+.lager li {
+  --hall: rotate(0deg);           /* rest pose; the 600px step tilts it */
+  transform: var(--hall);
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0 18px;
+  align-items: start;
+  background-color: var(--paper);
+  border: 1px solid var(--pennan);
+  padding: 18px 20px;
+  margin-block-end: 16px;
+}
+.lager .nr {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--vermilion);
+  text-align: center;
+}
+.lager h3 { margin: 2px 0 4px; }
+.lager p { margin: 0; max-width: 56ch; }
+
+/* ---- Om Linda / Besök ---- */
+.om-grid { display: grid; gap: 32px; }
+.om-portrett { max-width: 420px; width: 100%; margin-inline: auto; }
+.besoks-kort {
+  border: 1px solid var(--pennan);
+  background-color: var(--paper);
+  padding: 22px 24px;
+  margin-block-start: 18px;
+  max-width: 520px;
+}
+.besoks-kort p { margin: 0 0 8px; }
+.kallrad { margin-block-start: 22px; font-size: calc(var(--t-body-size) * 0.95); max-width: 62ch; }
+
+/* ---- Kontakt ---- */
+.kontakt-grid { display: grid; gap: 30px; margin-block-start: 12px; }
+.kontakt-kort {
+  border: 1px solid var(--pennan);
+  background-color: var(--paper);
+  padding: 24px 26px 18px;
+}
+.kontakt-kort .spec-dl div:last-child { border-block-end: 0; }
+.kontakt-slut { margin-block-start: 26px; }
+
+/* ---- Footer: the dark graphite close ---- */
+.site-foot {
+  background-color: var(--ink);
+  color: var(--paper);
+  padding-block: 54px 30px;
+  margin-block-start: var(--pad-content);
+}
+/* the ink focus ring cannot stand on the ink ground — the lemon swap
+   (citron on ink = 9:1) keeps the indicator visible (gb2/WCAG 1.4.11) */
+.site-foot :focus-visible { outline-color: var(--citron); }
+.site-foot h2 {
+  color: var(--paper);
+  font-size: calc(var(--t-display-size) * 0.47);
+  margin-block-start: 0;
+}
+.site-foot .fotrad { margin-block-end: 22px; max-width: 70ch; }
+.site-foot .fotrad a, .site-foot .ordlista dd a { color: var(--paper); text-decoration-color: var(--citron); }
+.site-foot .ordlista { margin: 0 0 30px; max-width: 74ch; }
+.site-foot .ordlista div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px 16px;
+  padding: 9px 0;
+  border-block-end: 1px solid var(--linje);
+}
+.site-foot .ordlista dt {
+  font-family: var(--font-micro);
+  font-size: var(--t-micro-size);
+  font-weight: 600;
+  letter-spacing: var(--t-micro-ls);
+  text-transform: uppercase;
+  color: var(--text-dark);
+}
+.site-foot .ordlista dd { margin: 0; }
+.fotavslut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  align-items: baseline;
+  justify-content: space-between;
+  border-block-start: 1px solid var(--linje);
+  padding-block-start: 20px;
+  margin-block-start: 8px;
+}
+.fotavslut p { margin: 0; color: var(--text-dark); }
+.fotavslut a { color: var(--paper); text-decoration-color: var(--citron); }
+
+/* ---- responsive: px values are exactly the --bp-* vocabulary ---- */
+@media (min-width: 600px) {
+  .detalj-grid { grid-template-columns: 1fr 1fr; }
+  /* the static fan: sheets hang slightly askew like pressed pages
+     (declared in BASELINE.md — the "numbered-step ritual" raise;
+     a tilt, not a faked torn edge; reduce-safe: it is a rest pose) */
+  .lager li { margin-inline: 4px; }
+  .lager li:nth-child(odd) { --hall: rotate(-0.35deg); }
+  .lager li:nth-child(even) { --hall: rotate(0.45deg); }
+  .hero { gap: 40px; }
+  .tomt-slot, .salda-kort { margin-inline: 0; }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 56px;
+  }
+  .hero-art { margin-inline: 0 auto; max-width: 520px; }
+  .verks-kort { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 44px; }
+  .verks-bild { margin-inline: 0; }
+  .om-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; gap: 48px; }
+  .om-portrett { margin-inline: 0; }
+  .kontakt-grid { grid-template-columns: 1fr 1fr; }
+  .site-foot .ordlista div { grid-template-columns: 190px 1fr; }
+}
+
+@media (min-width: 1200px) {
+  .section { padding-inline: 32px; }
+  .scene { padding-inline: 32px; }
+  .site-head, .site-foot { padding-inline: 32px; }
+  .detalj-grid { grid-template-columns: repeat(4, 1fr); gap: 26px 18px; }
+  .detalj { max-width: none; }
+}
+
+/* CSS-3D depth hosts (BASELINE amendment 2): a real perspective on the
+   mount parents; the hosts are clipped so a tilted plate can never leak
+   into document scrollWidth (overflow-clip-margin keeps the tape strips
+   outside the clip — tape lives at top:-11px + rotation). */
+.hero-art,
+.verks-bild,
+.om-portrett {
+  perspective: 1100px;
+  overflow: clip;
+  overflow-clip-margin: 28px;
+}

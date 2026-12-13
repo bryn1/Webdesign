@@ -1,0 +1,236 @@
+/* ============================================================
+   base.css — reset, paper ground, type roles, shared components.
+   No raw colour literal below this line anywhere in the build:
+   every colour is var(--token) (gate gb3 / baseline B1).
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* the album page itself: ivory paper + graphite tooth (decorative asset) */
+  background-color: var(--paper);
+  background-image: url("../assets/paper-grain.svg");
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--t-body-size);
+  line-height: var(--t-body-lh);
+  letter-spacing: var(--t-body-ls);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- type roles (baseline B3): size + tracking always from tokens ---- */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: var(--t-display-lh);
+  letter-spacing: var(--t-display-ls);
+  word-spacing: var(--t-display-ws);
+  color: var(--ink);
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--t-display-size);
+  font-weight: 700;
+  margin-block-start: 14px;   /* more air above than below (craft floor) */
+  margin-block-end: 18px;
+}
+
+h2 {
+  font-size: calc(var(--t-display-size) * 0.62);
+  font-weight: 700;
+  margin-block-start: 34px;
+  margin-block-end: 12px;
+}
+
+h3 {
+  font-size: calc(var(--t-display-size) * 0.47);
+  font-weight: 700;
+  margin-block-start: 26px;
+  margin-block-end: 8px;
+}
+
+h4 {
+  font-size: calc(var(--t-display-size) * 0.36);
+  font-weight: 700;
+  margin-block-start: 22px;
+  margin-block-end: 8px;
+}
+
+p { margin: 0 0 14px; max-width: 66ch; }
+
+.micro {
+  font-family: var(--font-micro);
+  font-size: var(--t-micro-size);
+  letter-spacing: var(--t-micro-ls);
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-size: var(--t-hand-size);
+  letter-spacing: var(--t-hand-ls);
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ---- links: pencil text, vermilion underline, themed offset ---- */
+
+a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--vermilion);
+}
+a:hover { text-decoration-color: var(--vermilion-dark); color: var(--ink-djup); }
+
+::selection { background: var(--citron); color: var(--ink); }
+
+/* ---- focus (baseline B13 / gate gb2): themed, never removed.
+        Ink ring measures >=3.65:1 on every ground it can stand on. ---- */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---- skip pair (gate gb8: precedes main; the footer end target) ---- */
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 5;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 10px 16px;
+  font-family: var(--font-micro);
+  font-size: var(--t-micro-size);
+  text-transform: uppercase;
+  letter-spacing: var(--t-micro-ls);
+  text-decoration: none;
+  transition: top 120ms var(--ease-ut);
+}
+.skip:focus { top: 10px; box-shadow: 0 0 0 3px var(--paper); }
+
+/* ---- layout primitives ---- */
+
+.container {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+/* inset comes from the SECTION itself, so its children are never flush
+   against the coloured ground on the sides (impeccable cramped-padding). */
+.section { padding: var(--pad-content) 20px; }
+.scene {
+  padding: var(--pad-scene) 20px;
+  min-height: var(--scene-min);
+}
+.site-head, .site-foot { padding-inline: 20px; }
+
+/* ground per section (flat solid washes — the declared depth rule: no shadow,
+   no gradient anywhere; washes are tone, photography is depth). */
+.ground-paper { background-color: var(--paper); }
+.ground-rose  { background-color: var(--paper-rose); }
+.ground-sage  { background-color: var(--paper-sage); }
+.ground-blue  { background-color: var(--paper-blue); }
+
+/* ---- the ONE ornament (baseline B4): the tape mount.
+        Defined once; repeated on the objects that matter. ---- */
+[data-tape] { position: relative; }
+[data-tape]::before,
+[data-tape]::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 86px;
+  height: 26px;
+  background-color: var(--tape);
+  pointer-events: none;
+  z-index: 2;
+}
+[data-tape]::before { left: 7%; transform: rotate(-5deg); }
+[data-tape]::after  { right: 7%; transform: rotate(4deg); }
+
+/* ---- plates: a real page mounted on the album page ---- */
+.plate {
+  background-color: var(--paper);
+  border: 1px solid var(--pennan);
+  overflow: hidden;
+  margin: 0;
+}
+.plate img { display: block; width: 100%; height: auto; }
+
+.plate-kap {
+  /* caption strip mounted under a plate — paper, not painted over the photo */
+  padding: 12px 16px 14px;
+  border-block-start: 1px solid var(--linje);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  justify-content: space-between;
+}
+
+figure { margin: 0; }
+
+/* ---- buttons: tape-adjacent, action-naming, no ornament ---- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-micro);
+  font-size: calc(var(--t-micro-size) + 1px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--t-micro-ls);
+  text-decoration: none;
+  padding: 15px 26px;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+.btn-primary { background-color: var(--ink); color: var(--paper); }
+.btn-primary:hover { background-color: var(--ink-djup); color: var(--paper); }
+.btn-secondary { background-color: transparent; color: var(--ink); }
+.btn-secondary:hover { background-color: var(--ink); color: var(--paper); }
+
+.btn-rad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-block-start: 22px;
+}
+
+/* ---- spec list: the gallery card's technical facts ---- */
+.spec-dl { margin: 18px 0 6px; }
+.spec-dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* stacked under --bp-sm */
+  gap: 4px;
+  padding: 8px 0;
+  border-block-end: 1px solid var(--linje);
+}
+.spec-dl dt {
+  font-family: var(--font-micro);
+  font-size: var(--t-micro-size);
+  font-weight: 600;
+  letter-spacing: var(--t-micro-ls);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.spec-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 600px) {
+  .spec-dl div {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .spec-dl dd { overflow-wrap: break-word; }
+}

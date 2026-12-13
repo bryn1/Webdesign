@@ -1,0 +1,156 @@
+/* ============================================================
+   motion.css — the declared motion budget (baseline B7): exactly
+   3 families, 2 delay values (0 / 90ms), each with the two
+   degradations of B8. Nothing hides content without JS:
+   from-states exist only under html.js-motion (JS-added), and the
+   reduce block pins the end state. No sticky, no ScrollTrigger,
+   no window.onscroll, no timers.
+   ============================================================ */
+
+/* family 1 — reveal: the album turns (≤12 elements, 320ms, delays 0/90ms) */
+.js-motion .ro {
+  opacity: 0;
+  transform: translateY(16px) var(--hall, rotate(0deg));
+}
+.js-motion .ro.sed {
+  opacity: 1;
+  transform: translateY(0) var(--hall, rotate(0deg));
+  transition:
+    opacity var(--dur-reveal) var(--ease-ut) var(--delay-0),
+    transform var(--dur-reveal) var(--ease-ut) var(--delay-0);
+}
+.js-motion .ro.sed.rodj {
+  transition:
+    opacity var(--dur-reveal) var(--ease-ut) var(--delay-1),
+    transform var(--dur-reveal) var(--ease-ut) var(--delay-1);
+}
+
+/* family 2 — plate-breathe: the held work breathes (1 element, 26s).
+   CSS keyframes over a real <img>: present and running without JS. */
+@keyframes andning {
+  from { transform: scale(1); }
+  to   { transform: scale(1.045); }
+}
+.hero-art .plate img {
+  animation: andning var(--dur-breathe) ease-in-out infinite alternate;
+  transform-origin: 52% 46%;
+  will-change: transform;
+}
+
+/* family 3 — detalj-lyft: a handled detalj lifts (4 elements, 140ms).
+   Pure CSS: works with JS off; hover (pointer) or keyboard focus. */
+.detalj .plate {
+  transition: transform var(--dur-lyft) var(--ease-ut);
+}
+.detalj:hover .plate,
+.detalj:focus-within .plate {
+  transform: translateY(-4px) rotate(-0.4deg);
+}
+
+/* print: the album opens flat — everything in end state */
+@media print {
+  .js-motion .ro { opacity: 1; transform: var(--hall, rotate(0deg)); }
+  .hero-art .plate img { animation: none; }
+  .js-motion [data-paint] { animation: none; }
+}
+
+/* ---- degradation contract (baseline B8 / gate rows reduced + nojs):
+        under prefers-reduced-motion the page sits in its END state. ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-motion .ro,
+  .js-motion .ro.sed,
+  .js-motion .ro.sed.rodj {
+    opacity: 1;
+    transform: var(--hall, rotate(0deg));  /* end state keeps the rest pose */
+    transition: none;
+  }
+  .hero-art .plate img { animation: none; }
+  .detalj .plate { transition: none; }
+  .detalj:hover .plate,
+  .detalj:focus-within .plate { transform: none; }
+}
+
+/* ============================================================
+   MOTION BUDGET v2 — painted-by-scroll + CSS-3D depth
+   (BASELINE.md amendment 2, owner follow-up 2026-12-12).
+
+   Every rule below is double-gated: html.js-motion (added by JS — with
+   JS off the page renders the end state) AND
+   prefers-reduced-motion: no-preference (under reduce NOTHING applies:
+   computed styles equal the end state at load — the gate's reduced and
+   nojs rows stay at 0 hidden). END STATE == build-v1 state, always.
+
+   Scrubbing uses native `animation-timeline: view()` — no gsap, no
+   ScrollTrigger, no scroll listener. On a UA without view-timeline the
+   declaration is dropped and the animation runs on its 1 ms auto
+   timeline: content is instantly in its end state, never stuck hidden.
+   ============================================================ */
+
+@keyframes m-tvatt {
+  0%   { opacity: 0; clip-path: circle(0% at 52% 46%); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; clip-path: circle(150% at 52% 46%); }
+}
+@keyframes m-akryl {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  60%  { opacity: 1; }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes m-papper {
+  from { opacity: 0; transform: translateY(18px) var(--hall, rotate(0deg)); }
+  to   { opacity: 1; transform: translateY(0) var(--hall, rotate(0deg)); }
+}
+@keyframes m-fragment {
+  from { opacity: 0; transform: translateY(10px) var(--hall, rotate(0deg)); }
+  to   { opacity: 1; transform: translateY(0) var(--hall, rotate(0deg)); }
+}
+@keyframes m-blyert {
+  0%   { opacity: 0; clip-path: inset(0 100% 0 0); }
+  20%  { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes m-djup {
+  from { transform: rotateX(5deg) translateY(10px); }
+  to   { transform: rotateX(0deg) translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the five method layers, scrubbed per element's own entry —
+     lager sheets 1→5 arrive literally in Linda's painting order */
+  .js-motion [data-paint="tvatt"],
+  .js-motion [data-paint="akryl"],
+  .js-motion [data-paint="papper"],
+  .js-motion [data-paint="fragment"],
+  .js-motion [data-paint="blyert"],
+  .js-motion [data-paint="djup"] {
+    animation-duration: 1ms;               /* no-view() fallback = instant end state */
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 8% cover 40%;
+  }
+  .js-motion [data-paint="tvatt"]    { animation-name: m-tvatt; }
+  .js-motion [data-paint="akryl"]    { animation-name: m-akryl; }
+  .js-motion [data-paint="papper"]   { animation-name: m-papper; }
+  .js-motion [data-paint="fragment"] { animation-name: m-fragment; }
+  .js-motion [data-paint="blyert"] { animation-name: m-blyert; }
+  .js-motion [data-paint="djup"]     { animation-name: m-djup; }
+
+  /* the cover paints itself once on load (time-based, ONE pass):
+     the wash spreads (0–900 ms), then the pencil is laid last (+950 ms) */
+  .js-motion [data-paint="tvatt-load"] {
+    animation: m-tvatt 900ms var(--ease-ut) both;
+  }
+  .js-motion [data-paint="blyert-load"] {
+    animation: m-blyert 650ms ease-out 950ms both;
+  }
+
+  /* CSS-3D depth: pointer-follow tilt on the held work. The variables
+     are set (and cleared) by album.js, guarded to fine pointer + hover +
+     no-preference; without them the plate is exactly flat (0 deg). */
+  .js-motion .hero-art .plate {
+    transform: rotateX(var(--lut, 0deg)) rotateY(var(--lid, 0deg));
+    transition: transform 160ms ease-out;
+  }
+}

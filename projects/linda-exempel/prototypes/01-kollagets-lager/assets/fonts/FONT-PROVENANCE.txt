@@ -1,0 +1,2 @@
+CharisSIL-Regular-subset.woff2: subset of Charis SIL (SIL OFL 1.1), source /usr/share/fonts/truetype/charis, full license in OFL.txt
+CharisSIL-Bold-subset.woff2: subset of Charis SIL (SIL OFL 1.1), same source
