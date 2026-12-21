@@ -538,3 +538,21 @@ root page's cards link `np/`, `wedding/` and `skola/`, and the fleet's own match
 surface and the served set describe different products at those paths. Widen the include or narrow
 the card set: that is a repo-vs-served OWNER decision, deliberately not committed in either
 direction by this doc pass.
+
+## 11. Anti-scraping shield (MC 13499.2) — host-wide, inherited (added 2026-12-21, MC 13671)
+
+Since 2026-12-21 sibbamala.com is protected against AI scraping **host-wide, not per-app**: the root
+`robots.txt` governs every path on the host (RFC 9309) and carries the named AI-crawler blocklist, the
+EU 2019/790 Art. 4(3) TDM reservation and the content-signals lines (`search: yes / ai-input: no /
+ai-train: No`); the declaration lives in the source repo bryn1/hosting `apps/portfolio/` @ `92f50fcf`,
+and enforcement is renderer-side — agent-town `2537becd` added the `ai_ua_tarpit` rule to
+`infra/vm106/vm106-render-apps.py`, which rewrites the 34 canon AI/scraping UAs to the self-hosted
+tarpit on EVERY server block: all 25 live apps and every future one, no per-app wiring. The four live
+URLs: <https://sibbamala.com/robots.txt> · <https://sibbamala.com/.well-known/tdmrep.json> (W3C TDMRep)
+· <https://sibbamala.com/no-ai.html> · <https://sibbamala.com/tarpit/>. **Inheritance:** a new app under
+`sibbamala.com/<name>` gets all four automatically with ZERO extra files; the author's only duties are
+(1) the visible notice snippet — bryn1/hosting `apps/portfolio/snippets/ai-respect-meta.html` — and
+(2) never shipping a per-path `robots.txt` that contradicts the root canon (the anny/linda `Allow: /`
+copies were replaced for exactly that reason, MC 13673). This rule is fleet canon in skill
+`web-app-hosting` §Anti-scraping canon (inherited) (v1.5.0, MC 13671). Run evidence:
+`.audits/20261221-antiscrape/` (T1-build.md, T2-deploy.md, T3-doctrine.md).
